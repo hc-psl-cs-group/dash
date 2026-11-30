@@ -1,0 +1,326 @@
+{
+  "syntheticDisplayOffset": {
+    "items": [
+      1,
+      4,
+      7,
+      10,
+      13
+    ],
+    "team": "Sales",
+    "change": "one score-3 response shifted to score 2 per listed item; total answers and skip counts preserved"
+  },
+  "distributionCases": 120,
+  "deliberatelyAdjustedCases": 10,
+  "aggregateCases": 60,
+  "currentRoleSpecificBaseline": {
+    "counts": [
+      171,
+      285,
+      357,
+      507,
+      120
+    ],
+    "answered": 1320,
+    "skipped": 120,
+    "total": 1440,
+    "score": 1.9090909090909092
+  },
+  "evaluation": {
+    "ml": {
+      "Password management": {
+        "counts": [
+          9,
+          15,
+          18,
+          24,
+          6
+        ],
+        "answered": 66,
+        "skipped": 6,
+        "total": 72,
+        "score": 1.8636363636363635
+      },
+      "Email use": {
+        "counts": [
+          8,
+          14,
+          18,
+          26,
+          6
+        ],
+        "answered": 66,
+        "skipped": 6,
+        "total": 72,
+        "score": 1.9393939393939394
+      },
+      "Internet use": {
+        "counts": [
+          7,
+          13,
+          18,
+          28,
+          6
+        ],
+        "answered": 66,
+        "skipped": 6,
+        "total": 72,
+        "score": 2.015151515151515
+      },
+      "Social media use": {
+        "counts": [
+          6,
+          12,
+          18,
+          30,
+          6
+        ],
+        "answered": 66,
+        "skipped": 6,
+        "total": 72,
+        "score": 2.090909090909091
+      },
+      "Mobile devices": {
+        "counts": [
+          9,
+          15,
+          18,
+          24,
+          6
+        ],
+        "answered": 66,
+        "skipped": 6,
+        "total": 72,
+        "score": 1.8636363636363635
+      },
+      "Information handling": {
+        "counts": [
+          10,
+          18,
+          24,
+          36,
+          8
+        ],
+        "answered": 88,
+        "skipped": 8,
+        "total": 96,
+        "score": 1.9772727272727273
+      },
+      "Incident reporting": {
+        "counts": [
+          10,
+          18,
+          24,
+          35,
+          9
+        ],
+        "answered": 87,
+        "skipped": 9,
+        "total": 96,
+        "score": 1.9655172413793103
+      },
+      "Training and policy": {
+        "counts": [
+          5,
+          9,
+          12,
+          19,
+          3
+        ],
+        "answered": 45,
+        "skipped": 3,
+        "total": 48,
+        "score": 2
+      },
+      "Security culture": {
+        "counts": [
+          13,
+          23,
+          30,
+          44,
+          10
+        ],
+        "answered": 110,
+        "skipped": 10,
+        "total": 120,
+        "score": 1.9545454545454546
+      }
+    },
+    "sales": {
+      "Password management": {
+        "counts": [
+          9,
+          15,
+          19,
+          23,
+          6
+        ],
+        "answered": 66,
+        "skipped": 6,
+        "total": 72,
+        "score": 1.8484848484848484
+      },
+      "Email use": {
+        "counts": [
+          8,
+          14,
+          19,
+          25,
+          6
+        ],
+        "answered": 66,
+        "skipped": 6,
+        "total": 72,
+        "score": 1.9242424242424243
+      },
+      "Internet use": {
+        "counts": [
+          7,
+          13,
+          19,
+          27,
+          6
+        ],
+        "answered": 66,
+        "skipped": 6,
+        "total": 72,
+        "score": 2
+      },
+      "Social media use": {
+        "counts": [
+          6,
+          12,
+          19,
+          29,
+          6
+        ],
+        "answered": 66,
+        "skipped": 6,
+        "total": 72,
+        "score": 2.0757575757575757
+      },
+      "Mobile devices": {
+        "counts": [
+          9,
+          15,
+          19,
+          23,
+          6
+        ],
+        "answered": 66,
+        "skipped": 6,
+        "total": 72,
+        "score": 1.8484848484848484
+      },
+      "Information handling": {
+        "counts": [
+          10,
+          18,
+          24,
+          37,
+          7
+        ],
+        "answered": 89,
+        "skipped": 7,
+        "total": 96,
+        "score": 1.9887640449438202
+      },
+      "Incident reporting": {
+        "counts": [
+          27,
+          29,
+          16,
+          16,
+          8
+        ],
+        "answered": 88,
+        "skipped": 8,
+        "total": 96,
+        "score": 1.2386363636363635
+      },
+      "Training and policy": {
+        "counts": [
+          5,
+          9,
+          12,
+          18,
+          4
+        ],
+        "answered": 44,
+        "skipped": 4,
+        "total": 48,
+        "score": 1.9772727272727273
+      },
+      "Security culture": {
+        "counts": [
+          13,
+          23,
+          30,
+          43,
+          11
+        ],
+        "answered": 109,
+        "skipped": 11,
+        "total": 120,
+        "score": 1.944954128440367
+      }
+    }
+  },
+  "groqIntegration": {
+    "testedOn": "2026-11-28",
+    "purpose": "Optional one-time adaptation of a predefined report from additional manager notes only; Groq is not used for chat or report rewriting.",
+    "completionBudgets": {
+      "noteAdaptation": 900,
+      "chat": "not routed to Groq"
+    },
+    "inputCompaction": "The note request contains only the selected predefined report and up to 800 characters of additional notes. Chat uses a different protected OpenAI route and compact 30-item summaries.",
+    "validation": "Three paragraphs, 10–12 sentences, and every numeric token from the base report must remain. Invalid results fall back to the deterministic text.",
+    "rateLimitHandling": "A timed HTTP 429 can be retried once by the SSE helper; if the call still fails, the predefined report is cached and no second request is made for that combination.",
+    "hostedSite": "not changed or tested",
+    "testsPassed": [
+      "tests/groq-stream.test.cjs",
+      "tests/report-refinement.test.cjs"
+    ],
+    "testsBlocked": [
+      "No real Groq request made; server.test.mjs not run due loopback binding restriction"
+    ]
+  },
+  "managerReviewFormat": {
+    "baseFormat": "exactly 10 sentences in three plain-text paragraphs",
+    "optionalNotesFormat": "three paragraphs; 10–12 sentences; original figures are preserved",
+    "excluded": [
+      "tables",
+      "headings",
+      "bullets",
+      "bold",
+      "Markdown",
+      "manual editing",
+      "regeneration"
+    ],
+    "enforcement": "The base is locally calculated and deterministic. Groq output is accepted only after paragraph, sentence and numeric-preservation validation; failures use the original preset.",
+    "presetCount": 54,
+    "cache": "One final report per evidence signature and preference combination in the current browser tab session.",
+    "focusedChecksPassed": [
+      "tests/report-preview.test.cjs",
+      "tests/report-refinement.test.cjs",
+      "tests/chat-report-rewrite.test.cjs",
+      "tests/groq-stream.test.cjs"
+    ]
+  },
+  "chatbot": {
+    "provider": "OpenAI Responses API",
+    "modelDefault": "gpt-5.6-luna",
+    "reasoningEffortDefault": "max",
+    "streaming": true,
+    "reportEditing": "not supported by design",
+    "credentials": "AI_API_KEY and SPARQ_MANAGER_PASSWORD required on the server; neither is configured in the current local environment.",
+    "liveProviderCall": "not performed",
+    "focusedChecksPassed": [
+      "tests/chat-report-rewrite.test.cjs — widget parser",
+      "tests/chat-report-rewrite.test.cjs — protected server stream mock",
+      "tests/browser-ai.test.cjs — local semantic search only"
+    ],
+    "maxOutputTokens": 1200,
+    "costNote": "Maximum reasoning improves deliberation but may increase response time and API usage."
+  }
+}

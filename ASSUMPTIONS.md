@@ -1,0 +1,19 @@
+# Assumptions and open items
+
+- Name: SPARQ uses the project acronym documented in the 27 November Signal export: “cyberSecurity Perception and Awareness through a Role-based Questionnaire.”
+- Font: Comfortaa supersedes the earlier Phyon request. The local font file and OFL notice are included; no third-party font request is made.
+- Scoring: Score values 0–3, the mean formula, response totals and 120 opt-outs remain as before. Five synthetic Sales answer distributions retain the disclosed one-response shifts on items 1, 4, 7, 10 and 13 so no displayed team gap rounds to 0.00. This is illustrative only, not a study result.
+- Current synthetic mean: Role-specific combined mean is 1.9091 / 3 (shown as 1.91). All displayed results remain synthetic demonstration values.
+- Reports: The local code builds 54 deterministic report texts from the selected intensity, proposal shape, scope and team. Each base contains 10 sentences in three paragraphs, calculated from all 30 items. Opt-outs are excluded from means and shown separately.
+- Additional notes: Groq is called only when a manager enters a note before preparing a report. The one call for that preference combination receives only the prepared text and up to 800 characters of notes. Output must preserve the existing figures, three paragraphs and evidence limits. On an error or invalid result, the predefined text is saved; the note is not applied and there is no retry or rewrite action.
+- Report locking: A generated report is read-only and cached in `sessionStorage` for the browser tab. Switching to another preference combination opens its separate report. A different evidence signature (for example, changed dashboard wording) is treated as a separate set of 54 variants.
+- Email: The valid recipient and prepared text populate a `mailto:` link. The user must send the message in their mail application; the dashboard does not send automatically.
+- Chat: Ask SPARQ uses OpenAI's Responses API on the protected server, defaults to `gpt-5.6-luna` with medium reasoning effort, and streams text to the widget. It cannot create or edit reports. It receives compact summaries of all 30 synthetic items and recent chat turns, not survey wording or the full report.
+- API setup: `AI_API_KEY` and `SPARQ_MANAGER_PASSWORD` are not configured in the current local environment. The GPT-5.6 Luna route therefore cannot make a real OpenAI request until the deployment host supplies them. ChatGPT subscription access alone does not supply an API key; API billing is separate.
+- Groq credential: `GROQ_API_KEY` is read only from the protected server environment for optional report-note adaptation. No Groq or OpenAI API key is embedded in the browser source or deploy package.
+- AI search: Existing typo-tolerant local search remains available. Optional semantic search can use an authenticated server model or the browser AI adapter; the manager model selector was removed, so an authenticated server model is chosen automatically when configured.
+- Simulator: The supplied GitHub question sets remain practice-only. The attention-check item appears in the full practice round and is not graded because no scoring key was supplied.
+- Team bios and imprint: Matthias Möhr is described as “Notes, corrections and feedback.” The imprint keeps the 2026 copyright notice and omits font source, licence, publisher and address lines per request.
+- Deployment: The website source and complete deployable package are local. `hcpsl.janishutz.com` was not changed or tested during this task. The host must run the updated server or an equivalent same-origin function for the OpenAI chat and Groq note proxy.
+- Package privacy: The supplied backend archive includes a local account database and is excluded from the deployable ZIP. The dashboard server does not use it.
+- Study use: `?study=1` hides the manager portal and practice quiz, but does not implement study consent, recruitment or outcome controls.
