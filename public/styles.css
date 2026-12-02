@@ -440,3 +440,33 @@ body{font-size:16px}
 @media(max-width:760px){.hero-art{display:grid;height:305px;margin-block:-18px;transform:scale(.72);transform-origin:center}.hero-core{width:135px;height:135px}.hero-core span{font-size:54px}.orbit{width:180px;height:180px}.orbit-two{width:220px;height:220px}.orbit-three{width:160px;height:160px}.hero-pulse{bottom:0;width:145px;height:52px}.question-list{grid-template-columns:repeat(2,minmax(0,1fr))}.question-card[open]{grid-column:1/-1}.question-card:not([open])>summary{min-height:110px;padding:14px}.question-card summary strong{font-size:15px}.scale-panel p:not(.eyebrow){font-size:15px}.sim-options label{font-size:18px}.sim-options select{font-size:18px;min-height:58px}.team-section #team-title{white-space:normal;font-size:clamp(1.65rem,6.2vw,2.6rem)}}
 @media(max-width:480px){.hero-art{height:280px;margin-block:-4px;transform:scale(.62)}.question-list{grid-template-columns:1fr}.question-card[open]{grid-column:auto}.question-card:not([open])>summary{min-height:88px}.sim-options select{font-size:17px;min-height:56px}.sim-options .button{font-size:17px;min-height:60px}.stat-action{min-height:230px}.stat-visual{width:min(100%,340px)}.initial-finding-card{min-height:132px;grid-template-columns:52px minmax(0,1fr);padding:15px 13px;gap:6px 13px}.finding-card-icon .line-icon{width:42px;height:42px}.initial-finding-card>strong{font-size:28px}.scale-panel{padding:17px}}
 @media(prefers-reduced-motion:reduce){.hero-pulse,.hero-pulse:before,.hero-pulse:after,.hero-pulse span,.hero-pulse i{animation:none!important}.hero-pulse:before,.hero-pulse:after{opacity:.45;transform:none}}
+
+/* December 3: make the three manager discussion steps easier to scan. */
+#manager-context .manager-prompt-heading{display:grid;grid-template-columns:1fr;gap:5px;margin-bottom:20px}
+#manager-context .manager-prompt-heading h3{font-size:clamp(27px,2.2vw,35px);line-height:1.2;margin:0}
+#manager-context .manager-prompt-heading>p:last-child{font-size:15px;line-height:1.4;margin:0;max-width:none}
+#manager-context .manager-prompt-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+#manager-context .manager-prompt-card{position:relative;display:flex;flex-direction:column;gap:0;min-height:245px;padding:23px;border:1px solid #425171;border-radius:18px;background:linear-gradient(145deg,#121b30,#0c1324 72%);overflow:hidden;transition:transform .22s,border-color .22s,box-shadow .22s}
+#manager-context .manager-prompt-card:after{content:"";position:absolute;width:128px;height:128px;right:-53px;bottom:-71px;border:1px solid currentColor;border-radius:28px;transform:rotate(35deg);opacity:.13;pointer-events:none}
+#manager-context .manager-prompt-card:hover{transform:translateY(-4px);border-color:#7383a7;box-shadow:0 12px 34px #05081288}
+#manager-context .manager-prompt-card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+#manager-context .manager-prompt-step{font-size:13px;line-height:1.25;font-weight:800;letter-spacing:.07em;color:var(--cyan);text-transform:uppercase}
+#manager-context .manager-prompt-icon{width:68px;height:68px;display:grid;place-items:center;flex:none;border:1px solid currentColor;border-radius:21px;background:#53fff10e;color:var(--cyan);box-shadow:inset 0 0 22px #53fff10b,0 0 24px #53fff11b}
+#manager-context .manager-prompt-icon .line-icon{width:43px;height:43px;filter:drop-shadow(0 0 9px currentColor);animation:manager-prompt-breathe 4.2s ease-in-out infinite}
+#manager-context .manager-prompt-card:nth-child(1){color:var(--pink);background:linear-gradient(145deg,#21152e,#111529 72%)}
+#manager-context .manager-prompt-card:nth-child(1) .manager-prompt-icon{color:var(--pink);background:#ff64d710}
+#manager-context .manager-prompt-card:nth-child(1) .manager-prompt-step{color:#ff87e3}
+#manager-context .manager-prompt-card:nth-child(2){color:var(--cyan)}
+#manager-context .manager-prompt-card:nth-child(2) .manager-prompt-icon .line-icon{animation-delay:-1.4s}
+#manager-context .manager-prompt-card:nth-child(3){color:var(--lime);background:linear-gradient(145deg,#1c211f,#101529 72%)}
+#manager-context .manager-prompt-card:nth-child(3) .manager-prompt-icon{color:var(--lime);background:#d0ff530c}
+#manager-context .manager-prompt-card:nth-child(3) .manager-prompt-step{color:var(--lime)}
+#manager-context .manager-prompt-card:nth-child(3) .manager-prompt-icon .line-icon{animation-delay:-2.8s}
+#manager-context .manager-prompt-card h4{font-size:clamp(21px,1.55vw,26px);line-height:1.23;margin:0 0 7px;color:var(--ink)}
+#manager-context .manager-prompt-card p{font-size:16px;line-height:1.45;margin:0;color:var(--muted)}
+#manager-context .manager-prompt-card .button{position:relative;z-index:1;align-self:flex-start;margin-top:auto;padding:11px 16px;min-height:48px;font-size:14px}
+#manager-context .manager-boundary{font-size:14px;line-height:1.4;margin:16px 0 0;max-width:1100px}
+@keyframes manager-prompt-breathe{0%,100%{transform:translateY(0) scale(.96);filter:drop-shadow(0 0 7px currentColor)}50%{transform:translateY(-3px) scale(1.07);filter:drop-shadow(0 0 15px currentColor)}}
+@media(max-width:900px) and (min-width:761px){#manager-context .manager-prompt-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}#manager-context .manager-prompt-card{padding:17px;min-height:225px}#manager-context .manager-prompt-card-head{align-items:flex-start;flex-direction:column;gap:10px}#manager-context .manager-prompt-icon{width:58px;height:58px;border-radius:17px}#manager-context .manager-prompt-icon .line-icon{width:37px;height:37px}#manager-context .manager-prompt-card h4{font-size:20px}}
+@media(max-width:760px){#manager-context .manager-prompt-grid{grid-template-columns:1fr;gap:11px}#manager-context .manager-prompt-card{min-height:0;padding:18px}#manager-context .manager-prompt-card-head{margin-bottom:10px}#manager-context .manager-prompt-icon{width:56px;height:56px;border-radius:16px}#manager-context .manager-prompt-icon .line-icon{width:36px;height:36px}#manager-context .manager-prompt-card h4{font-size:21px}#manager-context .manager-prompt-card p{font-size:15px}#manager-context .manager-prompt-card .button{margin-top:14px}}
+@media(prefers-reduced-motion:reduce){#manager-context .manager-prompt-card,#manager-context .manager-prompt-icon .line-icon{animation:none!important;transition:none!important}}
