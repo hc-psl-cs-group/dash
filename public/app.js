@@ -49,26 +49,20 @@ const selectedRoles=()=>roles.filter(r=>state.team==='all'||r.id===state.team);
 const itemsIn=c=>topics.filter(t=>t.category===c);
 function announce(s){$('announcer').textContent=s;}
 function topicStats(rs=selectedRoles()){return categories.map(c=>{const teams=roles.map(r=>aggregate([r],state.wording,itemsIn(c)));return {c,a:aggregate(rs,state.wording,itemsIn(c)),teams,gap:Math.abs(teams[0].score-teams[1].score)};});}
-function renderFindingChart(f){
- const chart=f.chart;
- if(chart.type==='gap')return `<div class="finding-chart gap-chart" role="img" aria-label="Team means on the 0 to 3 scale: ${chart.values.map(v=>`${esc(v.label)} ${mean(v.aggregate)} out of 3`).join('; ')}"><div class="gap-chart-rows" aria-hidden="true">${chart.values.map((v,i)=>`<div class="gap-chart-row"><span>${esc(v.short)}</span><b>${mean(v.aggregate)}</b><div class="gap-bar"><i style="--bar-width:${v.aggregate.score/3*100}%;--bar-color:${i===0?'var(--cyan)':'var(--pink)'}"></i></div></div>`).join('')}</div><div class="finding-chart-axis" aria-hidden="true"><span>0</span><span>3-point item scale</span><span>3</span></div></div>`;
- if(chart.type==='mean')return `<div class="finding-chart mean-chart" role="img" aria-label="${esc(f.topic)} mean ${mean(chart.aggregate)} on a 0 to 3 scale"><div class="finding-mean-track" aria-hidden="true"><i style="width:${chart.aggregate.score/3*100}%"></i></div><div class="finding-chart-axis" aria-hidden="true"><span>0</span><span>3-point item scale</span><span>3</span></div></div>`;
- return `<div class="finding-chart share-chart" role="img" aria-label="${esc(f.topic)}: ${chart.skipped} opt-outs of ${chart.total} answer opportunities, ${pct(chart.skipped,chart.total)}"><div class="share-ring" style="--share:${chart.total?chart.skipped/chart.total*100:0}%" aria-hidden="true"><span><i></i></span></div><div class="share-ring-key" aria-hidden="true"><span><i></i>Opt-outs</span><span><i></i>Scored answers</span></div></div>`;
-}
 function renderInitialFindings(){
  const rs=selectedRoles(),rows=topicStats(rs),byLow=[...rows].sort((a,b)=>a.a.score-b.a.score),byHigh=[...rows].sort((a,b)=>b.a.score-a.a.score),bySkip=[...rows].sort((a,b)=>(b.a.total?b.a.skipped/b.a.total:0)-(a.a.total?a.a.skipped/a.a.total:0));
  const patterns=[];
  if(rs.length===2){
   const largest=[...rows].sort((a,b)=>b.gap-a.gap)[0];
-  patterns.push({icon:'gap',label:'Largest difference between team means',topic:largest.c,value:largest.gap.toFixed(2)+' points',detail:`${roles[0].label} ${mean(largest.teams[0])} / 3 · ${roles[1].label} ${mean(largest.teams[1])} / 3 · pooled ${mean(largest.a)} / 3`,chart:{type:'gap',values:roles.map(r=>({label:r.label,short:r.id==='ml'?'ML Eng.':'Sales',aggregate:aggregate([r],state.wording,itemsIn(largest.c))}))}});
-  patterns.push({icon:'high',label:'Highest pooled topic mean',topic:byHigh[0].c,value:mean(byHigh[0].a)+' / 3',detail:`${byHigh[0].a.answered} scored answers · ${byHigh[0].a.skipped} opt-outs`,chart:{type:'mean',aggregate:byHigh[0].a}});
+  patterns.push({icon:'gap',label:'Largest difference between team means',topic:largest.c,value:largest.gap.toFixed(2)+' points'});
+  patterns.push({icon:'high',label:'Highest pooled topic mean',topic:byHigh[0].c,value:mean(byHigh[0].a)+' / 3'});
  }else{
-  patterns.push({icon:'low',label:'Lowest topic mean',topic:byLow[0].c,value:mean(byLow[0].a)+' / 3',detail:`${byLow[0].a.answered} scored answers · ${byLow[0].a.skipped} opt-outs`,chart:{type:'mean',aggregate:byLow[0].a}});
-  patterns.push({icon:'high',label:'Highest topic mean',topic:byHigh[0].c,value:mean(byHigh[0].a)+' / 3',detail:`${byHigh[0].a.answered} scored answers · ${byHigh[0].a.skipped} opt-outs`,chart:{type:'mean',aggregate:byHigh[0].a}});
+  patterns.push({icon:'low',label:'Lowest topic mean',topic:byLow[0].c,value:mean(byLow[0].a)+' / 3'});
+  patterns.push({icon:'high',label:'Highest topic mean',topic:byHigh[0].c,value:mean(byHigh[0].a)+' / 3'});
  }
- const skipped=bySkip[0];patterns.push({icon:'answers',label:'Highest opt-out share',topic:skipped.c,value:pct(skipped.a.skipped,skipped.a.total),detail:`${skipped.a.skipped} of ${skipped.a.total} answer opportunities · opt-outs are not part of the mean`,chart:{type:'share',skipped:skipped.a.skipped,total:skipped.a.total}});
+ const skipped=bySkip[0];patterns.push({icon:'answers',label:'Highest opt-out share',topic:skipped.c,value:pct(skipped.a.skipped,skipped.a.total)});
  const chosen=patterns.slice(0,3);
- $('initial-findings').innerHTML=`<div class="finding-intro"><div><p class="eyebrow">INITIAL PATTERNS TO CHECK</p><h3>What stands out in this view</h3></div><p>Signals from synthetic answers, not conclusions about employees. Open a topic to inspect its wording and counts; check context with the people doing the work. View: ${state.wording==='tailored'?'role-specific':'generic'} wording.</p></div><div class="initial-finding-grid">${chosen.map((f,i)=>`<button type="button" class="initial-finding-card finding-tone-${i}" data-finding-topic="${esc(f.topic)}" aria-label="Inspect ${esc(f.topic)}: ${esc(f.label)}, ${esc(f.value)}"><span class="finding-card-icon">${icon(f.icon)}</span><span class="finding-card-label">${esc(f.label)}</span><strong>${esc(f.value)}</strong><b>${esc(f.topic)}</b>${renderFindingChart(f)}<span class="finding-card-detail">${esc(f.detail)}</span><span class="finding-card-link">Inspect this topic <span aria-hidden="true">↗</span></span></button>`).join('')}</div>`;
+ $('initial-findings').innerHTML=`<div class="finding-intro"><div><p class="eyebrow">INITIAL PATTERNS TO CHECK</p><h3>What stands out in this view</h3></div></div><div class="initial-finding-grid">${chosen.map((f,i)=>`<button type="button" class="initial-finding-card finding-tone-${i}" data-finding-topic="${esc(f.topic)}" aria-label="Open ${esc(f.topic)} details: ${esc(f.label)}, ${esc(f.value)}"><span class="finding-card-icon">${icon(f.icon)}</span><span class="finding-card-label">${esc(f.label)}</span><strong>${esc(f.value)}</strong><b>${esc(f.topic)}</b><span class="sr-only">Open topic details</span></button>`).join('')}</div>`;
 }
 function renderSummary(){
  const rs=selectedRoles(),a=aggregate(rs,state.wording,topics),people=rs.reduce((n,r)=>n+r.people,0),meanWidth=a.score===null?0:a.score/3*100,skipWidth=a.total?a.skipped/a.total*100:0;
