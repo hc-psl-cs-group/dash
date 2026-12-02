@@ -8,6 +8,12 @@
 
 # Changelog · SPARQ Block 1
 
+## 2026-12-03 · Clearer manager discussion prompts
+
+- Rebuilt the three manager-led prompts as a shorter, easier-to-scan sequence: current focus, context to check, and team decision.
+- Added large topic, context and team pictograms with a soft staggered glow; enlarged step labels and card headings while cutting long explanatory copy.
+- Kept the dynamic focus topic, its evidence link, and clear wording that synthetic results do not explain causes, assess people or prescribe a measure.
+
 ## 2026-12-03 · Simplified initial findings
 
 - Removed the explanatory paragraph below “What stands out” and removed the three compact chart treatments and duplicate supporting count text from those cards.

@@ -1,5 +1,10 @@
 # QA results · 2026-11-28
 
+## 2026-12-03 · Manager discussion prompts (current source)
+
+- Reworked the manager prompt strip into three concise cards with large pictograms, readable step labels and a dynamic current-topic metric. The first card still opens the selected topic evidence.
+- Visually checked the updated section in the local Safari preview. No automated or responsive interaction suite was run for this small visual revision.
+
 ## 2026-12-03 · Simplified initial findings (current source)
 
 - The “What stands out” cards now show a larger metric label and score with the existing pictogram and topic. The explanatory paragraph, mini charts and duplicate count text have been removed; the cards remain buttons that open the relevant topic.
