@@ -8,6 +8,12 @@
 
 # Changelog · SPARQ Block 1
 
+## 2026-12-03 · Simplified initial findings
+
+- Removed the explanatory paragraph below “What stands out” and removed the three compact chart treatments and duplicate supporting count text from those cards.
+- Kept the existing finding pictograms and topic names; increased the metric labels, scores and pictograms so each card has one clear focal value.
+- Added a gentle glow-and-pulse motion to each pictogram, with staggered timing and the existing reduced-motion preference honored. Underlying synthetic data, calculations, scoring and topic navigation are unchanged.
+
 ## 2026-12-03 · Diagram-led initial findings and responsive polish
 
 - Added scale-labelled bar comparisons for team means and pooled topic means, plus a proportional opt-out ring, to “What stands out” and the three headline figures. Existing finding pictograms remain in place; the underlying synthetic answers and scoring are unchanged.

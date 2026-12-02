@@ -1,6 +1,11 @@
 # QA results · 2026-11-28
 
-## 2026-12-03 · Visual and responsive smoke review
+## 2026-12-03 · Simplified initial findings (current source)
+
+- The “What stands out” cards now show a larger metric label and score with the existing pictogram and topic. The explanatory paragraph, mini charts and duplicate count text have been removed; the cards remain buttons that open the relevant topic.
+- No automated or responsive browser checks were run for this small revision. The review below describes the preceding diagram-led version, not the current cards.
+
+## 2026-12-03 · Visual and responsive smoke review (diagram-led version)
 
 - At 1280px, the three “What stands out” cards display the team-mean comparison, 0–3 pooled-mean bar and opt-out-share ring; each retains its existing pictogram and has an accessible chart description.
 - At 390px, the topic question cards use one column with no horizontal page overflow. Expanded question detail remains readable, and a second card can be expanded.
