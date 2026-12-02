@@ -8,6 +8,13 @@
 - Signal export dated 27 November 2026 for the SPARQ name and team roles.
 - User-provided dashboard screenshots dated 27 November 2026.
 
+## 2026-12-02 · Signal feedback incorporated
+
+- The overview now prioritizes core figures and three dynamic synthetic patterns; every pattern opens its topic evidence. Results refresh with team and wording filters.
+- The scale text identifies the item-specific scoring key and defines 0–3 as alignment levels. It says directly that means exclude opt-outs and that synthetic answers cannot establish real-world behaviour or causes.
+- Topic cards and the full matrix are opt-in disclosures, which keeps the page shorter at first glance while preserving all 30 questions, counts, charts and comparisons.
+- Manager prompts now begin with a topic selected from the current view and ask managers to check work context and review any agreed change with the team. A live preference summary clarifies what intensity, measure shape, scope and team context change in the draft. No suggestion is treated as a decision or employee assessment.
+
 ## Changes from the latest screenshots
 
 - Answer distribution tracks now receive their score-specific color; the earlier screenshot showed only gray tracks because the fill had no swatch value.

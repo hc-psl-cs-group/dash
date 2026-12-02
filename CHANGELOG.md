@@ -1,3 +1,11 @@
+## 2026-12-02 · Focused first view and clearer interpretation
+
+- Reduced the first dashboard pass to three core figures, three data-driven patterns to check, and a compact plain-language 0–3 scale guide. The scale now points to each item's scoring key instead of implying one universal safer behaviour; means exclude opt-outs, which remain counted separately.
+- Moved the nine-topic browser and the full team comparison behind clear disclosure controls. The first patterns adapt to the team and wording filters and open the matching topic evidence on request.
+- Replaced duplicated headline findings in the matrix with a simpler score table, clearer scored/opt-out counts, and consistent mean-difference labels.
+- Reworked manager prompts around one current topic, a context question, and a joint review question. Added a live summary of the manager's chosen tone, proposal shape, scope and team context; the interface explicitly leaves the decision with the team and manager.
+- Kept the existing synthetic values, aggregation and report-generation behavior intact. No API keys, service configuration or quiz scoring were changed.
+
 # Changelog · SPARQ Block 1
 
 ## 2026-11-28 · One-time report presets and GPT-5.6 Luna chat
