@@ -8,6 +8,14 @@
 
 # Changelog · SPARQ Block 1
 
+## 2026-12-03 · Diagram-led initial findings and responsive polish
+
+- Added scale-labelled bar comparisons for team means and pooled topic means, plus a proportional opt-out ring, to “What stands out” and the three headline figures. Existing finding pictograms remain in place; the underlying synthetic answers and scoring are unchanged.
+- Added a second pulsing orbit beneath the hero counter, using lightweight transform/opacity motion and honoring pause and reduced-motion settings.
+- Reflowed collapsed questions into three compact desktop cards per row (two on medium screens, one on phones); an opened question expands for its full answer detail.
+- Increased quiz selector and label sizes, kept the team heading on one line at desktop widths, and shortened/enlarged the scale explanation.
+- Local browser smoke check: finding diagrams and pictograms render at 1280px; at 390px the question cards stack without horizontal overflow and expand; quiz controls render at 20px/62px desktop and 17px/56px mobile. No live deployment or API request was made.
+
 ## 2026-11-28 · One-time report presets and GPT-5.6 Luna chat
 
 - Replaced report generation, rewrite and manual-edit controls with 54 deterministic, three-paragraph presets based on all 30 synthetic items and the four selected preferences.

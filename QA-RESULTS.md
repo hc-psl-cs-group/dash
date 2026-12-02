@@ -1,5 +1,12 @@
 # QA results · 2026-11-28
 
+## 2026-12-03 · Visual and responsive smoke review
+
+- At 1280px, the three “What stands out” cards display the team-mean comparison, 0–3 pooled-mean bar and opt-out-share ring; each retains its existing pictogram and has an accessible chart description.
+- At 390px, the topic question cards use one column with no horizontal page overflow. Expanded question detail remains readable, and a second card can be expanded.
+- At desktop width, collapsed question cards use three columns and the team title fits on one line. Quiz selectors use 20px text and a 62px minimum height; mobile sizing is 17px and 56px.
+- The local preview was used for this smoke review. No automated suite, live-host request or deployment was run for this visual update.
+
 ## Completed focused checks
 
 - `node tests/model.test.cjs reference/original-dashboard.html` — passed: 120 distributions, 60 aggregate selections, typo search and non-zero displayed team gaps.
