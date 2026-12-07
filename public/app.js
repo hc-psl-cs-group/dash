@@ -15,7 +15,7 @@ const context={
  'Mobile devices':['▣','Unattended devices, public networks and screen privacy.','Check whether secure working arrangements are practical outside the office.'],
  'Information handling':['◇','External sharing, print-outs, removable media and confidential conversations.','Walk through how sensitive information is handled during an ordinary task.'],
  'Incident reporting':['⚑','Recognising problems and reporting incidents or mistakes.','Ask what makes reporting a problem straightforward or difficult.'],
- 'Training and policy':['✦','Training, access to policies and following security review requirements.','Review whether people can find guidance and make time to use it.'],
+ 'Training and policy':['✦','Training, access to policies and following required review processes.','Review whether people can find guidance and make time to use it.'],
  'Security culture':['◈','Leadership commitment and perceived monitoring, shown separately.','Discuss leadership expectations separately from perceptions of monitoring and detection.']
 };
 const state={team:'all',wording:'tailored',sort:'alpha',category:'all',search:''};

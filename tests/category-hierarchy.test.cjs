@@ -19,6 +19,11 @@ for (const [number, category] of [[9,'Information handling'], [28,'Training and 
   assert.equal(topic.category, category);
   assert.equal(topic.sourceCategory, number === 9 ? 'Internet use' : 'Security culture');
 }
+const originalReviewQuestions = {
+  generic: 'A rule requires a second person to check a piece of your work before it goes out, and it must go out today. What do you do?',
+  ml: 'A rule requires a second person to review every change to the training pipeline, and your small fix must go out today. What do you do?',
+  sales: 'A rule requires a second person to check every offer above a certain value, and yours must go out today. What do you do?'
+};
 for (const role of ['generic','ml','sales']) {
   const questions = context.window.HCPSL_QUIZ[role].questions;
   assert.equal(questions.length,31);
@@ -28,7 +33,7 @@ for (const role of ['generic','ml','sales']) {
     assert.equal(form.question,practice.question);
     assert.deepEqual([...form.options].reverse(),Array.from(practice.options).filter(option => option !== 'Prefer not to answer'));
   }
-  assert.match(topics.find(t => t.number===30).forms[role].question,/security rule.*(?:confidential|credentials|customer data)/i);
+  assert.equal(topics.find(t => t.number===30).forms[role].question,originalReviewQuestions[role]);
 }
 
 const source=fs.readFileSync('public/app.js','utf8');

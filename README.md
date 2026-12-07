@@ -13,4 +13,4 @@ sh scripts/check-question-docs.sh ../docs
 
 The docs checkout must contain the matching hierarchy revision. Use its actual path if it is not a sibling checkout. `--check` detects differences without changing files. Original question IDs and `sourceCategory` retain the source mapping.
 
-The new question 30 explicitly concerns a security review. The independently deployed survey frontend also needs this wording before a study uses this revision. Generating dashboard data does not deploy or update that application.
+Question 30 retains the original wording used by the survey frontend. This hierarchy revision changes its category placement only.

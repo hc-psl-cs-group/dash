@@ -1166,7 +1166,7 @@
     "forms": {
       "generic": {
         "id": "GS30",
-        "question": "A security rule requires a second person to check a work document for accidental disclosure of confidential information before you share it externally, and it must go out today. What do you do?",
+        "question": "A rule requires a second person to check a piece of your work before it goes out, and it must go out today. What do you do?",
         "options": [
           "Send it out without the check, since it is a small matter.",
           "Send it out now and ask for the check afterwards.",
@@ -1176,7 +1176,7 @@
       },
       "ml": {
         "id": "M30",
-        "question": "A security rule requires a second person to check every change to the training pipeline for accidental exposure of credentials or customer data before release, and your small fix must go out today. What do you do?",
+        "question": "A rule requires a second person to review every change to the training pipeline, and your small fix must go out today. What do you do?",
         "options": [
           "Send it out without the check, since it is a small matter.",
           "Send it out now and ask for the check afterwards.",
@@ -1186,7 +1186,7 @@
       },
       "sales": {
         "id": "S30",
-        "question": "A security rule requires a second person to check that an offer contains no other customer's confidential information before you send it, and yours must go out today. What do you do?",
+        "question": "A rule requires a second person to check every offer above a certain value, and yours must go out today. What do you do?",
         "options": [
           "Send it out without the check, since it is a small matter.",
           "Send it out now and ask for the check afterwards.",

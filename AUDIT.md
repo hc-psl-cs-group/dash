@@ -41,7 +41,7 @@
 
 - Search covers all three wording forms, answer choices, topic labels and local topic aliases; typo distance is tolerated. With a signed-in AI connection, semantic results replace the local match set.
 - The simulator randomizes question order and substantive answer order while keeping “Prefer not to answer” last. It supports review, edits and restart; it does not grade. The full round includes the supplied attention check.
-- Dashboard question wording, answer options and the practice quiz are generated from the docs scenario sets and checked for exact agreement. Question 30 now explicitly concerns a security review; the three password-item wording differences have been reconciled with the existing docs wording.
+- Dashboard question wording, answer options and the practice quiz are generated from the docs scenario sets and checked for exact agreement. Question 30 retains its original wording; the three password-item wording differences have been reconciled with the existing docs wording.
 
 ## Deployment boundary
 
