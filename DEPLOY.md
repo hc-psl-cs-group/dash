@@ -30,6 +30,6 @@ For container hosts, set `HOST=0.0.0.0`; use the platform-provided `PORT` (the l
 
 All dashboard values are synthetic. The chatbot sends compact aggregates for all 30 items and recent chat messages to the configured OpenAI API. Groq receives only the selected predefined report and the manager's optional note. Provider data-handling and billing terms apply. The report cache is held in `sessionStorage` for the current browser tab; clearing the tab session removes it.
 
-`?study=1` hides the practice quiz and manager portal for study presentation; it does not replace protocol controls. The supplied practice questionnaire has no scoring key, so practice answers are not graded. The backend archive's local account database is excluded from the deployable package.
+`?study=1` hides the practice quiz and manager portal for study presentation; it does not replace protocol controls. The practice questionnaire is synchronized with the docs but remains an ungraded demonstration. The backend archive's local account database is excluded from the deployable package.
 
 The hosted `hcpsl.janishutz.com` site has not been changed or tested in this task.

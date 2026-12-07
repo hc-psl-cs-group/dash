@@ -1,5 +1,14 @@
 # Changelog · SPARQ Block 1
 
+## 2026-12-07 — Shared question hierarchy
+
+- Added four expandable navigation groups while retaining the nine existing category labels.
+- Moved item 9 to Information handling and items 28/30 to Training and policy; clarified the security purpose of item 30 in all roles.
+- Split leadership and monitoring indicators in the culture detail, matrix and report evidence.
+- Added a docs-driven generation and drift check for dashboard, practice-quiz, example-CSV and hierarchy assets.
+- Preserved synthetic item counts and scores; regrouping may yield zero category gaps.
+
+
 ## 2026-11-28 · One-time report presets and GPT-5.6 Luna chat
 
 - Replaced report generation, rewrite and manual-edit controls with 54 deterministic, three-paragraph presets based on all 30 synthetic items and the four selected preferences.

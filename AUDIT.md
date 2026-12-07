@@ -34,15 +34,19 @@
 - The dashboard contains 48 synthetic respondents: 24 in each team, 30 answer opportunities each (1,440 overall).
 - “Prefer not to answer” remains visible and is excluded from the mean.
 - The requested five one-answer offsets are disclosed; adjusted role-specific combined mean is 1.9091 / 3 (displayed 1.91) with 1,320 scored and 120 skipped answers.
-- The full comparison covers 120 item distributions and 60 aggregates. Totals and skip counts match the reference; the five documented synthetic shifts lower Sales' displayed mean by one point each. Every category gap stays non-zero at two-decimal display precision.
+- The full comparison covers 120 item distributions and 60 aggregates. Totals and skip counts match the reference; the five documented synthetic shifts lower Sales' displayed mean by one point each. Category membership is revised by the shared hierarchy; some resulting gaps may round to 0.00 without changing any item response counts.
 - The largest gap remains Incident reporting. It is a property of synthetic demo data and cannot be treated as a measured team finding.
 
 ## Question and simulator behavior
 
 - Search covers all three wording forms, answer choices, topic labels and local topic aliases; typo distance is tolerated. With a signed-in AI connection, semantic results replace the local match set.
 - The simulator randomizes question order and substantive answer order while keeping “Prefer not to answer” last. It supports review, edits and restart; it does not grade. The full round includes the supplied attention check.
-- The dashboard's first password item wording differs from the supplied GitHub question bank. Dashboard summaries retain snapshot wording; the practice quiz uses GitHub wording.
+- Dashboard question wording, answer options and the practice quiz are generated from the docs scenario sets and checked for exact agreement. Question 30 now explicitly concerns a security review; the three password-item wording differences have been reconciled with the existing docs wording.
 
 ## Deployment boundary
 
 The source package includes a protected Node server, but credentials and the manager passphrase must be configured at the deployment host for server AI. On-device AI can work without that server in supported Safari and Chrome versions. The current hosted dashboard was not updated and support for running a same-origin backend or allowing model-asset CDN requests on that host has not been verified.
+
+## Category hierarchy revision
+
+Four parent navigation groups retain the nine original category labels. Item 9 moves to Information handling; items 28 and 30 move to Training and policy. Source categories remain recorded separately. Security culture shows leadership (26–27) and monitoring (29) as separate indicators in detail views, the comparison matrix and report evidence. Parent groups have no aggregate score. See README.md for the cross-repository synchronization check.

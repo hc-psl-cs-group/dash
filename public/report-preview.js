@@ -80,7 +80,11 @@
 
     for (const item of items) {
       if (!Array.isArray(item.teams) || item.teams.length !== 2) throw new Error('Each item needs both team summaries.');
-      const topic = topics.get(item.topic) || { name: item.topic, teams: new Map(), score: 0, scored: 0, skipped: 0 };
+      const perception = [26, 27, 29].includes(Number(item.id));
+      const topicName = item.topic === 'Security culture' && perception
+        ? item.topic + ' · ' + (Number(item.id) === 29 ? 'Perceived monitoring and detection' : 'Leadership commitment to security')
+        : item.topic;
+      const topic = topics.get(topicName) || { name: topicName, perception, teams: new Map(), score: 0, scored: 0, skipped: 0 };
       const itemTeams = [];
       for (const result of item.teams) {
         const counts = Array.isArray(result.answersByScore) ? result.answersByScore.slice(0, 4).map(number) : [];
@@ -97,8 +101,8 @@
         itemTeams.push({ name: result.team, score, scored, skipped, mean: scored ? score / scored : null });
       }
       const gap = itemTeams.every(team => team.mean !== null) ? Math.abs(itemTeams[0].mean - itemTeams[1].mean) : null;
-      questions.push({ id: item.id, topic: item.topic, teams: itemTeams, gap });
-      topics.set(item.topic, topic);
+      questions.push({ id: item.id, topic: topicName, teams: itemTeams, gap, perception });
+      topics.set(topicName, topic);
     }
 
     const topicRows = [...topics.values()].map(topic => {
@@ -107,9 +111,9 @@
       const opportunities = topic.scored + topic.skipped;
       return { ...topic, teamRows: values, gap: means.length > 1 && means.every(value => value !== null) ? Math.abs(means[0] - means[1]) : null, optOutRate: opportunities ? topic.skipped / opportunities : 0, pooledMean: topic.scored ? topic.score / topic.scored : null };
     });
-    const byGap = topicRows.filter(row => row.gap !== null).sort((a, b) => b.gap - a.gap);
-    const byItemGap = questions.filter(row => row.gap !== null).sort((a, b) => b.gap - a.gap);
-    const pooled = [...topicRows].filter(row => row.pooledMean !== null).sort((a, b) => a.pooledMean - b.pooledMean);
+    const byGap = topicRows.filter(row => !row.perception && row.gap !== null).sort((a, b) => b.gap - a.gap);
+    const byItemGap = questions.filter(row => !row.perception && row.gap !== null).sort((a, b) => b.gap - a.gap);
+    const pooled = [...topicRows].filter(row => !row.perception && row.pooledMean !== null).sort((a, b) => a.pooledMean - b.pooledMean);
     const bySkip = [...topicRows].sort((a, b) => b.optOutRate - a.optOutRate);
     const teamRows = [...teams.values()];
     const preferences = preferenceText(payload.preferences || {}, {
@@ -135,7 +139,7 @@
       ],
       [
         `The selected approach is ${preferences.intensity}, using ${preferences.shape} within ${preferences.scope}${payload.preferences?.scope === 'team' ? '' : `; ${preferences.team} is the selected team context for this variant`}.`,
-        'Teams can discuss which work context, tools or workload may help explain these patterns and how to review any agreed change; the summaries are descriptive, do not establish causes or statistical significance, and do not select a preferred intervention.'
+        'Teams can discuss which work context, tools or workload may help explain these patterns and how to review any agreed change; the summaries are descriptive, do not establish causes or statistical significance, and do not select a preferred intervention; leadership and monitoring are separate perception indicators, not a combined culture score.'
       ]
     ];
     return formatPredefinedReport(paragraphs.map(paragraph => paragraph.join(' ')).join('\n\n'));

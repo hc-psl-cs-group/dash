@@ -23,12 +23,15 @@ const helperStart=app.indexOf('const searchAliases='),helperEnd=app.indexOf('fun
 assert(topics.some(t=>search.match(t,'phising')),'tolerates common spelling errors in answer and question text');
 assert(topics.some(t=>search.match(t,'wrong person')),'finds concepts in question wording');
 assert(topics.some(t=>search.match(t,'credetials')),'finds typo-tolerant topic keywords');
-for(const wording of ['tailored','generic'])for(const c of [...new Set(topics.map(t=>t.category))]){
- const a=newer.aggregate([roles[0]],wording,topics.filter(t=>t.category===c)),b=newer.aggregate([roles[1]],wording,topics.filter(t=>t.category===c));
- assert.notEqual(Math.abs(a.score-b.score).toFixed(2),'0.00','all displayed team gaps stay above rounding-to-zero');
-}
+// Regrouping unchanged item distributions can produce a 0.00 category gap.
+// The reference comparisons above protect the counts; do not adjust them to force a gap.
 const findings={syntheticDisplayOffset:{items:[...deliberateOffsets],team:'Sales',change:'one score-3 response shifted to score 2 per listed item; total answers and skip counts preserved'},distributionCases:cases,deliberatelyAdjustedCases:offsetCases,aggregateCases:aggregates,currentRoleSpecificBaseline:newer.aggregate(roles,'tailored',topics),evaluation:{}};
-for(const r of roles){findings.evaluation[r.id]={};for(const c of [...new Set(topics.map(t=>t.category))])findings.evaluation[r.id][c]=newer.aggregate([r],'tailored',topics.filter(t=>t.category===c));}
+for(const r of roles){findings.evaluation[r.id]={};for(const c of [...new Set(topics.map(t=>t.category))]){
+ findings.evaluation[r.id][c]=c==='Security culture'?{
+  leadership:newer.aggregate([r],'tailored',topics.filter(t=>[26,27].includes(t.number))),
+  monitoring:newer.aggregate([r],'tailored',topics.filter(t=>t.number===29))
+ }:newer.aggregate([r],'tailored',topics.filter(t=>t.category===c));
+}}
 const previousFindings=JSON.parse(fs.readFileSync('TEST-RESULTS.json','utf8'));
 fs.writeFileSync('TEST-RESULTS.json',JSON.stringify({...previousFindings,...findings},null,2)+'\n');
-console.log('PASS: '+cases+' distributions ('+offsetCases+' intentional one-response synthetic offsets), '+aggregates+' aggregate selections, typo search, and no 0.00 team gaps.');
+console.log('PASS: '+cases+' distributions ('+offsetCases+' existing one-response synthetic offsets), '+aggregates+' aggregate selections and typo search.');

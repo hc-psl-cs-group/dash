@@ -288,3 +288,18 @@ body{font-size:16px}
 .share-buttons{flex-wrap:wrap;min-width:0}
 .generate-row{flex-wrap:wrap;min-width:0}
 @media(max-width:760px){.manager-control-grid{grid-template-columns:minmax(0,1fr)}.share-controls{grid-template-columns:minmax(0,1fr)}.share-buttons{justify-content:flex-start}}
+
+/* Four navigation groups retain the original category labels. */
+.topic-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.topic-group{min-width:0;border:1px solid var(--line);border-radius:18px;background:var(--panel)}
+.topic-group[open]{grid-column:1/-1}
+.topic-group>summary{cursor:pointer;padding:22px;min-height:90px;color:var(--ink)}
+.topic-group>summary>span{display:inline-flex;flex-direction:column;gap:6px;vertical-align:middle;max-width:calc(100% - 25px)}
+.topic-group>summary strong{font-size:20px;line-height:1.35}
+.topic-group>summary small{font-size:14px;color:var(--muted)}
+.group-topics{padding:0 20px 20px}
+.indicator-labels{display:grid;gap:8px;margin:16px 0;color:var(--cyan)}
+.topic-indicator{margin:22px 0}
+.topic-indicator>h4{font-size:20px;color:var(--cyan);margin-bottom:10px}
+.matrix-scroll th>small{display:block;color:var(--muted);font-size:12px}
+@media(max-width:760px){.topic-groups{grid-template-columns:1fr}.group-topics{grid-template-columns:1fr;padding:0 12px 12px}.topic-group>summary{padding:18px}}

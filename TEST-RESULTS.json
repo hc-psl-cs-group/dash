@@ -56,16 +56,29 @@
       },
       "Internet use": {
         "counts": [
+          3,
           7,
-          13,
-          18,
-          28,
-          6
+          12,
+          21,
+          5
         ],
-        "answered": 66,
-        "skipped": 6,
-        "total": 72,
-        "score": 2.015151515151515
+        "answered": 43,
+        "skipped": 5,
+        "total": 48,
+        "score": 2.186046511627907
+      },
+      "Information handling": {
+        "counts": [
+          14,
+          24,
+          30,
+          43,
+          9
+        ],
+        "answered": 111,
+        "skipped": 9,
+        "total": 120,
+        "score": 1.9189189189189189
       },
       "Social media use": {
         "counts": [
@@ -93,19 +106,6 @@
         "total": 72,
         "score": 1.8636363636363635
       },
-      "Information handling": {
-        "counts": [
-          10,
-          18,
-          24,
-          36,
-          8
-        ],
-        "answered": 88,
-        "skipped": 8,
-        "total": 96,
-        "score": 1.9772727272727273
-      },
       "Incident reporting": {
         "counts": [
           10,
@@ -121,29 +121,44 @@
       },
       "Training and policy": {
         "counts": [
-          5,
           9,
-          12,
-          19,
-          3
+          17,
+          24,
+          40,
+          6
         ],
-        "answered": 45,
-        "skipped": 3,
-        "total": 48,
-        "score": 2
+        "answered": 90,
+        "skipped": 6,
+        "total": 96,
+        "score": 2.0555555555555554
       },
       "Security culture": {
-        "counts": [
-          13,
-          23,
-          30,
-          44,
-          10
-        ],
-        "answered": 110,
-        "skipped": 10,
-        "total": 120,
-        "score": 1.9545454545454546
+        "leadership": {
+          "counts": [
+            5,
+            9,
+            12,
+            18,
+            4
+          ],
+          "answered": 44,
+          "skipped": 4,
+          "total": 48,
+          "score": 1.9772727272727273
+        },
+        "monitoring": {
+          "counts": [
+            4,
+            6,
+            6,
+            5,
+            3
+          ],
+          "answered": 21,
+          "skipped": 3,
+          "total": 24,
+          "score": 1.5714285714285714
+        }
       }
     },
     "sales": {
@@ -175,16 +190,29 @@
       },
       "Internet use": {
         "counts": [
+          3,
           7,
           13,
-          19,
-          27,
-          6
+          22,
+          3
         ],
-        "answered": 66,
-        "skipped": 6,
-        "total": 72,
-        "score": 2
+        "answered": 45,
+        "skipped": 3,
+        "total": 48,
+        "score": 2.2
+      },
+      "Information handling": {
+        "counts": [
+          14,
+          24,
+          30,
+          42,
+          10
+        ],
+        "answered": 110,
+        "skipped": 10,
+        "total": 120,
+        "score": 1.9090909090909092
       },
       "Social media use": {
         "counts": [
@@ -212,19 +240,6 @@
         "total": 72,
         "score": 1.8484848484848484
       },
-      "Information handling": {
-        "counts": [
-          10,
-          18,
-          24,
-          37,
-          7
-        ],
-        "answered": 89,
-        "skipped": 7,
-        "total": 96,
-        "score": 1.9887640449438202
-      },
       "Incident reporting": {
         "counts": [
           27,
@@ -240,29 +255,44 @@
       },
       "Training and policy": {
         "counts": [
-          5,
           9,
-          12,
-          18,
-          4
+          17,
+          24,
+          38,
+          8
         ],
-        "answered": 44,
-        "skipped": 4,
-        "total": 48,
-        "score": 1.9772727272727273
+        "answered": 88,
+        "skipped": 8,
+        "total": 96,
+        "score": 2.034090909090909
       },
       "Security culture": {
-        "counts": [
-          13,
-          23,
-          30,
-          43,
-          11
-        ],
-        "answered": 109,
-        "skipped": 11,
-        "total": 120,
-        "score": 1.944954128440367
+        "leadership": {
+          "counts": [
+            5,
+            9,
+            12,
+            17,
+            5
+          ],
+          "answered": 43,
+          "skipped": 5,
+          "total": 48,
+          "score": 1.9534883720930232
+        },
+        "monitoring": {
+          "counts": [
+            4,
+            6,
+            6,
+            6,
+            2
+          ],
+          "answered": 22,
+          "skipped": 2,
+          "total": 24,
+          "score": 1.6363636363636365
+        }
       }
     }
   },

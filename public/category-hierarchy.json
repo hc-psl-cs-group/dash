@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "groups": [
+    {
+      "id": "accounts-online",
+      "label": "Accounts and online activity",
+      "categories": [
+        "Password management",
+        "Email use",
+        "Internet use",
+        "Social media use"
+      ]
+    },
+    {
+      "id": "devices-information",
+      "label": "Devices and information",
+      "categories": [
+        "Mobile devices",
+        "Information handling"
+      ]
+    },
+    {
+      "id": "reporting-policy",
+      "label": "Reporting, training and policy",
+      "categories": [
+        "Incident reporting",
+        "Training and policy"
+      ]
+    },
+    {
+      "id": "organization",
+      "label": "Organizational context",
+      "categories": [
+        "Security culture"
+      ]
+    }
+  ],
+  "categories": {
+    "Password management": [
+      1,
+      2,
+      3
+    ],
+    "Email use": [
+      4,
+      5,
+      6
+    ],
+    "Internet use": [
+      7,
+      8
+    ],
+    "Social media use": [
+      10,
+      11,
+      12
+    ],
+    "Mobile devices": [
+      13,
+      14,
+      15
+    ],
+    "Information handling": [
+      9,
+      16,
+      17,
+      18,
+      19
+    ],
+    "Incident reporting": [
+      20,
+      21,
+      22,
+      23
+    ],
+    "Training and policy": [
+      24,
+      25,
+      28,
+      30
+    ],
+    "Security culture": [
+      26,
+      27,
+      29
+    ]
+  },
+  "indicators": [
+    {
+      "id": "leadership",
+      "category": "Security culture",
+      "label": "Leadership commitment to security",
+      "items": [
+        26,
+        27
+      ]
+    },
+    {
+      "id": "monitoring",
+      "category": "Security culture",
+      "label": "Perceived monitoring and detection",
+      "items": [
+        29
+      ]
+    }
+  ],
+  "notes": "Parent groups organize navigation only. Retain the nine existing category names. Show the two Security culture indicators separately; there is no combined culture score. HP1 is outside all scored categories."
+}
