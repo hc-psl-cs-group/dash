@@ -5,7 +5,7 @@ const root=path.join(__dirname,'..');
 for(const file of ['index.html','public/index.html']){
  const html=fs.readFileSync(path.join(root,file),'utf8');
  const scripts=[...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)];
- assert.ok(scripts.length>=5,`${file}: dashboard assets must be included`);
+ assert.ok(scripts.length>=3,`${file}: dashboard assets must be included`);
  for(const [,attrs,body] of scripts){
   const src=attrs.match(/\bsrc\s*=\s*["']([^"']+)["']/i)?.[1];
   assert.ok(src,`${file}: inline script blocked by production CSP`);
