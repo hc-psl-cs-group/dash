@@ -1,11 +1,13 @@
 name: Create and publish container
 on:
+  push:
+    branches: [main]
   release:
     types: [published]
   workflow_dispatch:
-  # push:
-  #   branches:
-  #     - main
+concurrency:
+  group: publish-dashboard
+  cancel-in-progress: false
 jobs:
   build_container:
     runs-on: ubuntu-latest
@@ -15,13 +17,17 @@ jobs:
     steps:
       - name: Check out Git repository
         uses: actions/checkout@v6
-        with:
-          ref: ${{ github.ref }}
       - name: Login to registry
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+      - name: Build and validate image
+        run: >-
+          docker buildx build --load
+          --build-arg VCS_REF="$GITHUB_SHA"
+          --tag ghcr.io/hc-psl-cs-group/dash:latest
+          --tag "ghcr.io/hc-psl-cs-group/dash:sha-$GITHUB_SHA" .
+      - name: Publish exact revision and latest image
         run: |
-          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
-      - name: Build image
-        run: docker buildx build . --tag ghcr.io/hc-psl-cs-group/dash
-      - name: Publish to GitHub Container Registry
-        run: |
-          docker push ghcr.io/hc-psl-cs-group/dash
+          docker push "ghcr.io/hc-psl-cs-group/dash:sha-$GITHUB_SHA"
+          docker push ghcr.io/hc-psl-cs-group/dash:latest
