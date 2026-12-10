@@ -6,6 +6,7 @@ import {randomBytes, timingSafeEqual} from 'node:crypto';
 
 const ROOT=path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC=path.resolve(ROOT,'public');
+const BUILD_REVISION=process.env.SPARQ_BUILD_REVISION||'development';
 const PORT=Number(process.env.PORT||8080);
 const HOST=process.env.HOST||(process.env.NODE_ENV==='production'?'0.0.0.0':'127.0.0.1');
 const MANAGER_PASSWORD=process.env.SPARQ_MANAGER_PASSWORD||'';
@@ -143,7 +144,9 @@ async function handleGroq(req,res){
 }
 async function route(req,res){
  const url=new URL(req.url,'http://localhost'),method=req.method||'GET';
+ res.setHeader('X-SPARQ-Revision',BUILD_REVISION);
  if(!originAllowed(req)){send(res,403,{error:'Cross-origin request denied.'});return;}
+ if(url.pathname==='/api/version'&&method==='GET'){send(res,200,{revision:BUILD_REVISION});return;}
  if(url.pathname==='/api/status'&&method==='GET'){const sid=sessionFor(req),serverAIConfigured=!!(AI_API_KEY&&AI_MODEL);send(res,200,{authEnabled:!!MANAGER_PASSWORD,authenticated:!!sid,serverAIConfigured,aiConfigured:serverAIConfigured,aiModel:AI_MODEL,aiReasoningEffort:AI_REASONING_EFFORT,groqProxyConfigured:!!GROQ_API_KEY});return;}
  if(url.pathname==='/api/login'&&method==='POST'){
   if(!MANAGER_PASSWORD){send(res,503,{error:'Manager access is not configured.'});return;}

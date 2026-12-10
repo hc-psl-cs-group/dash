@@ -33,3 +33,32 @@ All dashboard values are synthetic. The chatbot sends compact aggregates for all
 `?study=1` hides the practice quiz and manager portal for study presentation; it does not replace protocol controls. The supplied practice questionnaire has no scoring key, so practice answers are not graded. The backend archive's local account database is excluded from the deployable package.
 
 The hosted `hcpsl.janishutz.com` site has not been changed or tested in this task.
+
+## Identify and replace a stale container
+
+Pushes to `main` now build and publish `ghcr.io/hc-psl-cs-group/dash:latest`
+and `ghcr.io/hc-psl-cs-group/dash:sha-<full-commit>` after the CSP asset and render checks pass.
+The running server exposes its baked-in commit via `GET /api/version` and the
+`X-SPARQ-Revision` response header. A checkout at HEAD does not update an
+already-built or running image.
+
+On the deployment host, wait for the publish workflow to succeed, pull the new
+image and recreate the dashboard container using the existing ports, proxy,
+environment and secrets. For a Compose deployment with service name `dash`:
+
+```sh
+docker compose pull dash
+docker compose up -d --force-recreate dash
+```
+
+Use the actual service name from that host's Compose configuration. To build
+from a checkout instead, pass the revision explicitly:
+
+```sh
+docker buildx build --load --build-arg VCS_REF="$(git rev-parse HEAD)" -t sparq-dash .
+```
+
+Verify `/api/version` against the desired commit and hard reload the dashboard.
+If the deployment returns 404 for this endpoint, it still predates version
+reporting. Do not add `unsafe-inline` to `script-src`: current HTML uses external
+same-origin scripts.
